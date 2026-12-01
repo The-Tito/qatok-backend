@@ -25,7 +25,8 @@
       "Progreso y DEMUESTRA ya no se escriben a mano: son derivados."
     ],
     "escenarios": {
-      "Ana López (0101)": "Usuaria con historial: 3 intentos COMPLETADO en 2 simulaciones, 1 EN_CURSO (para retomar), 1 evidencia con 3 enlaces (vigente, revocado y vencido).",
+      "Ana López (0101)": "Usuaria con historial: 3 intentos COMPLETADO en 2 simulaciones, 1 EN_CURSO (para retomar), 1 evidencia con 3 enlaces (vigente, revocado y vencido). Niveles derivados: Comunicación 75, Conflictos 92.5, Tiempo 40; se le recomiendan «Agenda saturada» y «Tres entregas para mañana».",
+      "Demostración de nivel y recomendación": "«Cliente molesto por un retraso» tiene 5 pasos (el mejor recorrido los visita todos y da 92.5) y «Tres entregas para mañana» 3 pasos (mejor recorrido 88.33). Las tres extras (0305 Comunicación, 0306 Conflictos, 0307 Tiempo) desarrollan una sola habilidad con peso 1. Si Bruno juega bien «Cliente molesto», Comunicación y Conflictos superan 70 y 65: dejan de recomendarse esa simulación y las extras 0305 y 0306 aunque no las haya jugado. Si Ana juega bien «Tres entregas», Tiempo supera 65 y dejan de recomendarse esa simulación y la extra 0307.",
       "Bruno Díaz (0102)": "Usuario nuevo sin intentos, progreso ni evidencias (OBS-10).",
       "Carla Ruiz (0103)": "Administradora.",
       "Servidor caído en hora pico (0304)": "Simulación en BORRADOR con un paso INCIDENT, una habilidad y contenido listo: no aparece en el catálogo ni en el grafo. Sirve para probar el paso INCIDENT: ábrela en Admin y publícala para jugarla.",
@@ -47,10 +48,13 @@
     ],
 
     "simulacion": [
-      { "id_simulacion": "e0000000-0000-4000-8000-000000000301", "titulo": "Cliente molesto por un retraso", "descripcion": "Un cliente reclama por un pedido que lleva una semana de retraso.", "dificultad": "INTERMEDIA", "duracion_estimada": 15, "estado": "PUBLICADA", "id_revision_publicada": "e0000000-0000-4000-8000-000000001301" },
-      { "id_simulacion": "e0000000-0000-4000-8000-000000000302", "titulo": "Tres entregas para mañana", "descripcion": "Tienes tres tareas con la misma fecha límite y no llegas a todas.", "dificultad": "BASICA", "duracion_estimada": 10, "estado": "PUBLICADA", "id_revision_publicada": "e0000000-0000-4000-8000-000000001302" },
+      { "id_simulacion": "e0000000-0000-4000-8000-000000000301", "titulo": "Cliente molesto por un retraso", "descripcion": "Un cliente reclama por un pedido que lleva una semana de retraso.", "dificultad": "INTERMEDIA", "duracion_estimada": 20, "estado": "PUBLICADA", "id_revision_publicada": "e0000000-0000-4000-8000-000000001301" },
+      { "id_simulacion": "e0000000-0000-4000-8000-000000000302", "titulo": "Tres entregas para mañana", "descripcion": "Tienes tres tareas con la misma fecha límite y no llegas a todas.", "dificultad": "BASICA", "duracion_estimada": 15, "estado": "PUBLICADA", "id_revision_publicada": "e0000000-0000-4000-8000-000000001302" },
       { "id_simulacion": "e0000000-0000-4000-8000-000000000303", "titulo": "Presentación ante dirección", "descripcion": "Debes presentar resultados negativos a la dirección.", "dificultad": "AVANZADA", "duracion_estimada": null, "estado": "BORRADOR", "id_revision_publicada": null },
-      { "id_simulacion": "e0000000-0000-4000-8000-000000000304", "titulo": "Servidor caído en hora pico", "descripcion": "El servidor de la tienda en línea cae en plena hora pico de ventas y debes coordinar la respuesta.", "dificultad": "INTERMEDIA", "duracion_estimada": 10, "estado": "BORRADOR", "id_revision_publicada": null }
+      { "id_simulacion": "e0000000-0000-4000-8000-000000000304", "titulo": "Servidor caído en hora pico", "descripcion": "El servidor de la tienda en línea cae en plena hora pico de ventas y debes coordinar la respuesta.", "dificultad": "INTERMEDIA", "duracion_estimada": 10, "estado": "BORRADOR", "id_revision_publicada": null },
+      { "id_simulacion": "e0000000-0000-4000-8000-000000000305", "titulo": "Explicar un cambio al equipo", "descripcion": "Debes anunciar al equipo un cambio de herramienta que no todos quieren.", "dificultad": "BASICA", "duracion_estimada": 8, "estado": "PUBLICADA", "id_revision_publicada": "e0000000-0000-4000-8000-000000001305" },
+      { "id_simulacion": "e0000000-0000-4000-8000-000000000306", "titulo": "Dos compañeros en desacuerdo", "descripcion": "Dos integrantes del equipo discuten por la prioridad de sus tareas.", "dificultad": "INTERMEDIA", "duracion_estimada": 10, "estado": "PUBLICADA", "id_revision_publicada": "e0000000-0000-4000-8000-000000001306" },
+      { "id_simulacion": "e0000000-0000-4000-8000-000000000307", "titulo": "Agenda saturada", "descripcion": "Tu semana tiene más reuniones que horas de trabajo y aparece una petición urgente.", "dificultad": "BASICA", "duracion_estimada": 8, "estado": "PUBLICADA", "id_revision_publicada": "e0000000-0000-4000-8000-000000001307" }
     ],
 
     "simulacion_habilidad": [
@@ -59,7 +63,10 @@
       { "id_simulacion": "e0000000-0000-4000-8000-000000000302", "id_habilidad": "e0000000-0000-4000-8000-000000000203", "peso": 0.7, "nivel_esperado": 60 },
       { "id_simulacion": "e0000000-0000-4000-8000-000000000302", "id_habilidad": "e0000000-0000-4000-8000-000000000201", "peso": 0.3, "nivel_esperado": 50 },
       { "id_simulacion": "e0000000-0000-4000-8000-000000000303", "id_habilidad": "e0000000-0000-4000-8000-000000000203", "peso": 0.5, "nivel_esperado": 70 },
-      { "id_simulacion": "e0000000-0000-4000-8000-000000000304", "id_habilidad": "e0000000-0000-4000-8000-000000000203", "peso": 0.8, "nivel_esperado": 65 }
+      { "id_simulacion": "e0000000-0000-4000-8000-000000000304", "id_habilidad": "e0000000-0000-4000-8000-000000000203", "peso": 0.8, "nivel_esperado": 65 },
+      { "id_simulacion": "e0000000-0000-4000-8000-000000000305", "id_habilidad": "e0000000-0000-4000-8000-000000000201", "peso": 1.0, "nivel_esperado": 70 },
+      { "id_simulacion": "e0000000-0000-4000-8000-000000000306", "id_habilidad": "e0000000-0000-4000-8000-000000000202", "peso": 1.0, "nivel_esperado": 65 },
+      { "id_simulacion": "e0000000-0000-4000-8000-000000000307", "id_habilidad": "e0000000-0000-4000-8000-000000000203", "peso": 1.0, "nivel_esperado": 65 }
     ],
 
     "intento": [
@@ -74,7 +81,12 @@
       { "id_respuesta": "e0000000-0000-4000-8000-000000000805", "id_intento": "e0000000-0000-4000-8000-000000000703", "id_paso": "e0000000-0000-4000-8000-000000000403", "id_opcion": "e0000000-0000-4000-8000-000000000507", "fecha_respuesta": "2026-09-20T16:10:00.000Z", "secuencia": 2 },
       { "id_respuesta": "e0000000-0000-4000-8000-000000000801", "id_intento": "e0000000-0000-4000-8000-000000000701", "id_paso": "e0000000-0000-4000-8000-000000000401", "id_opcion": "e0000000-0000-4000-8000-000000000501", "fecha_respuesta": "2026-10-01T10:03:00.000Z", "secuencia": 1 },
       { "id_respuesta": "e0000000-0000-4000-8000-000000000802", "id_intento": "e0000000-0000-4000-8000-000000000701", "id_paso": "e0000000-0000-4000-8000-000000000402", "id_opcion": "e0000000-0000-4000-8000-000000000504", "fecha_respuesta": "2026-10-01T10:10:00.000Z", "secuencia": 2 },
-      { "id_respuesta": "e0000000-0000-4000-8000-000000000803", "id_intento": "e0000000-0000-4000-8000-000000000702", "id_paso": "e0000000-0000-4000-8000-000000000404", "id_opcion": "e0000000-0000-4000-8000-000000000509", "fecha_respuesta": "2026-10-10T18:05:00.000Z", "secuencia": 1 }
+      { "id_respuesta": "e0000000-0000-4000-8000-000000000803", "id_intento": "e0000000-0000-4000-8000-000000000702", "id_paso": "e0000000-0000-4000-8000-000000000404", "id_opcion": "e0000000-0000-4000-8000-000000000509", "fecha_respuesta": "2026-10-10T18:05:00.000Z", "secuencia": 1 },
+      { "id_respuesta": "e0000000-0000-4000-8000-000000000806", "id_intento": "e0000000-0000-4000-8000-000000000701", "id_paso": "e0000000-0000-4000-8000-000000000403", "id_opcion": "e0000000-0000-4000-8000-000000000506", "fecha_respuesta": "2026-10-01T10:11:00.000Z", "secuencia": 3 },
+      { "id_respuesta": "e0000000-0000-4000-8000-000000000807", "id_intento": "e0000000-0000-4000-8000-000000000701", "id_paso": "e0000000-0000-4000-8000-000000000406", "id_opcion": "e0000000-0000-4000-8000-000000000512", "fecha_respuesta": "2026-10-01T10:12:00.000Z", "secuencia": 4 },
+      { "id_respuesta": "e0000000-0000-4000-8000-000000000808", "id_intento": "e0000000-0000-4000-8000-000000000701", "id_paso": "e0000000-0000-4000-8000-000000000407", "id_opcion": "e0000000-0000-4000-8000-000000000514", "fecha_respuesta": "2026-10-01T10:13:00.000Z", "secuencia": 5 },
+      { "id_respuesta": "e0000000-0000-4000-8000-000000000809", "id_intento": "e0000000-0000-4000-8000-000000000702", "id_paso": "e0000000-0000-4000-8000-000000000408", "id_opcion": "e0000000-0000-4000-8000-000000000517", "fecha_respuesta": "2026-10-10T18:06:00.000Z", "secuencia": 2 },
+      { "id_respuesta": "e0000000-0000-4000-8000-000000000810", "id_intento": "e0000000-0000-4000-8000-000000000702", "id_paso": "e0000000-0000-4000-8000-000000000409", "id_opcion": "e0000000-0000-4000-8000-000000000519", "fecha_respuesta": "2026-10-10T18:07:00.000Z", "secuencia": 3 }
     ],
 
     "evidencia": [
@@ -141,14 +153,14 @@
               {
                 "id_opcion": "e0000000-0000-4000-8000-000000000504",
                 "descripcion": "Proponer una nueva fecha y comprometerte a avisar",
-                "valoracion": 95.0, "id_paso_siguiente": null,
+                "valoracion": 95.0, "id_paso_siguiente": "e0000000-0000-4000-8000-000000000403",
                 "consecuencias": [ { "id_consecuencia": "e0000000-0000-4000-8000-000000000604", "descripcion": "El cliente acepta la nueva fecha", "impacto": "POSITIVO", "tipo": "RELACIONAL" } ],
                 "retroalimentacion": { "tipo": "ACIERTO", "comentario": "Una fecha concreta con compromiso de aviso recupera la confianza.", "recomendacion": "Confirma el acuerdo por escrito." }
               },
               {
                 "id_opcion": "e0000000-0000-4000-8000-000000000505",
                 "descripcion": "Culpar al proveedor del retraso",
-                "valoracion": 30.0, "id_paso_siguiente": null,
+                "valoracion": 30.0, "id_paso_siguiente": "e0000000-0000-4000-8000-000000000403",
                 "consecuencias": [ { "id_consecuencia": "e0000000-0000-4000-8000-000000000605", "descripcion": "El cliente pierde confianza en la empresa", "impacto": "NEGATIVO", "tipo": "REPUTACION" } ],
                 "retroalimentacion": { "tipo": "ERROR", "comentario": "Culpar a un tercero no resuelve nada y daña la imagen de la empresa.", "recomendacion": "Asume la responsabilidad y ofrece una solución concreta." }
               }
@@ -166,7 +178,7 @@
               {
                 "id_opcion": "e0000000-0000-4000-8000-000000000506",
                 "descripcion": "Explicar el problema con dos alternativas",
-                "valoracion": 80.0, "id_paso_siguiente": null,
+                "valoracion": 85.0, "id_paso_siguiente": "e0000000-0000-4000-8000-000000000406",
                 "consecuencias": [ { "id_consecuencia": "e0000000-0000-4000-8000-000000000606", "descripcion": "Tu jefa aprueba una de las alternativas", "impacto": "POSITIVO", "tipo": "CALIDAD" } ],
                 "retroalimentacion": { "tipo": "ACIERTO", "comentario": "Presentar el problema con alternativas facilita que tu jefa decida.", "recomendacion": "Acompaña cada alternativa con su costo y su plazo." }
               },
@@ -176,6 +188,118 @@
                 "valoracion": 25.0, "id_paso_siguiente": null,
                 "consecuencias": [ { "id_consecuencia": "e0000000-0000-4000-8000-000000000607", "descripcion": "El problema crece y se pierde un día", "impacto": "NEGATIVO", "tipo": "TIEMPO" } ],
                 "retroalimentacion": { "tipo": "ERROR", "comentario": "Minimizar el problema impide decidir a tiempo.", "recomendacion": "Presenta el problema con su impacto y alternativas." }
+              }
+            ]
+          },
+          {
+            "id_paso": "e0000000-0000-4000-8000-000000000406",
+            "orden": 4,
+            "tipo": "INCIDENTE",
+            "titulo": "Nuevo aviso del almacén",
+            "descripcion": "Con la nueva fecha ya acordada, el almacén reporta otro problema con el pedido.",
+            "contexto": {
+              "cronologia": [
+                {
+                  "momento": "09:10",
+                  "hecho": "El almacén avisa que falta una pieza para completar el pedido 4581."
+                },
+                {
+                  "momento": "09:25",
+                  "hecho": "La pieza llegará dos días después de la fecha acordada con el cliente."
+                }
+              ],
+              "severidad": "MEDIA"
+            },
+            "opciones": [
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000512",
+                "descripcion": "Avisar hoy al cliente y ofrecer una entrega parcial",
+                "valoracion": 95.0,
+                "id_paso_siguiente": "e0000000-0000-4000-8000-000000000407",
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000612",
+                    "descripcion": "El cliente valora el aviso y acepta la entrega parcial",
+                    "impacto": "POSITIVO",
+                    "tipo": "RELACIONAL"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ACIERTO",
+                  "comentario": "Avisar antes de incumplir mantiene la confianza que recuperaste.",
+                  "recomendacion": "Acompaña cada mala noticia con una alternativa."
+                }
+              },
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000513",
+                "descripcion": "No decir nada y esperar a que llegue la pieza",
+                "valoracion": 35.0,
+                "id_paso_siguiente": "e0000000-0000-4000-8000-000000000407",
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000613",
+                    "descripcion": "El cliente se entera por otra vía y se molesta más",
+                    "impacto": "NEGATIVO",
+                    "tipo": "REPUTACION"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ERROR",
+                  "comentario": "Ocultar un nuevo retraso rompe el compromiso de avisar.",
+                  "recomendacion": "Comunica el cambio en cuanto lo conozcas."
+                }
+              }
+            ]
+          },
+          {
+            "id_paso": "e0000000-0000-4000-8000-000000000407",
+            "orden": 5,
+            "tipo": "CORREO",
+            "titulo": "Cierre con el cliente",
+            "descripcion": "El pedido se entrega y el cliente escribe por última vez.",
+            "contexto": {
+              "remitente": "Mariana Torres <compras@distribuidora-ejemplo.com>",
+              "asunto": "Re: Pedido 4581",
+              "cuerpo": "Recibimos la mercancía. Gracias por mantenernos informados, aunque fue una semana complicada para nosotros."
+            },
+            "opciones": [
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000514",
+                "descripcion": "Agradecer, confirmar la entrega y proponer un seguimiento",
+                "valoracion": 97.5,
+                "id_paso_siguiente": null,
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000614",
+                    "descripcion": "El cliente confirma que seguirá trabajando con la empresa",
+                    "impacto": "POSITIVO",
+                    "tipo": "RELACIONAL"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ACIERTO",
+                  "comentario": "Cerrar con seguimiento convierte una queja en una relación más sólida.",
+                  "recomendacion": "Registra lo aprendido para evitar el próximo retraso."
+                }
+              },
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000515",
+                "descripcion": "Ofrecer un descuento sin consultarlo",
+                "valoracion": 45.0,
+                "id_paso_siguiente": null,
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000615",
+                    "descripcion": "El cliente acepta, pero tu jefa no había autorizado el descuento",
+                    "impacto": "NEUTRO",
+                    "tipo": "CALIDAD"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "PARCIAL",
+                  "comentario": "Compensar al cliente puede ayudar, pero no sin autorización.",
+                  "recomendacion": "Consulta las compensaciones antes de ofrecerlas."
+                }
               }
             ]
           }
@@ -196,16 +320,128 @@
               {
                 "id_opcion": "e0000000-0000-4000-8000-000000000508",
                 "descripcion": "Priorizar y avisar del riesgo a tiempo",
-                "valoracion": 90.0, "id_paso_siguiente": null,
+                "valoracion": 90.0, "id_paso_siguiente": "e0000000-0000-4000-8000-000000000408",
                 "consecuencias": [ { "id_consecuencia": "e0000000-0000-4000-8000-000000000608", "descripcion": "Dos entregas llegan y la tercera se reprograma a tiempo", "impacto": "POSITIVO", "tipo": "TIEMPO" } ],
                 "retroalimentacion": { "tipo": "ACIERTO", "comentario": "Priorizar y avisar a tiempo permite reorganizar sin sorpresas.", "recomendacion": "Deja por escrito la nueva fecha de la entrega reprogramada." }
               },
               {
                 "id_opcion": "e0000000-0000-4000-8000-000000000509",
                 "descripcion": "Intentar terminar todo sin avisar",
-                "valoracion": 40.0, "id_paso_siguiente": null,
+                "valoracion": 40.0, "id_paso_siguiente": "e0000000-0000-4000-8000-000000000408",
                 "consecuencias": [ { "id_consecuencia": "e0000000-0000-4000-8000-000000000609", "descripcion": "Las tres entregas llegan incompletas", "impacto": "NEGATIVO", "tipo": "CALIDAD" } ],
                 "retroalimentacion": { "tipo": "ERROR", "comentario": "Callar el riesgo deja sin margen a tu equipo.", "recomendacion": "Avisa en cuanto detectes que no llegas." }
+              }
+            ]
+          },
+          {
+            "id_paso": "e0000000-0000-4000-8000-000000000408",
+            "orden": 2,
+            "tipo": "CONVERSACION",
+            "titulo": "Tu jefe pregunta a mediodía",
+            "descripcion": "A las 13:00 tu jefe quiere saber cómo vas.",
+            "contexto": {
+              "interlocutor": "Daniel Ríos (jefe de proyecto)",
+              "lineas": [
+                {
+                  "quien": "Daniel",
+                  "texto": "¿Cómo vas con las tres entregas?"
+                },
+                {
+                  "quien": "Daniel",
+                  "texto": "El cliente preguntó por la presentación."
+                }
+              ]
+            },
+            "opciones": [
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000516",
+                "descripcion": "Explicar el avance real y confirmar qué entrega se mueve",
+                "valoracion": 85.0,
+                "id_paso_siguiente": "e0000000-0000-4000-8000-000000000409",
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000616",
+                    "descripcion": "Tu jefe ajusta la agenda con el cliente",
+                    "impacto": "POSITIVO",
+                    "tipo": "RELACIONAL"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ACIERTO",
+                  "comentario": "Un reporte honesto a mitad del día permite corregir a tiempo.",
+                  "recomendacion": "Lleva el avance de cada entrega y la fecha que propones."
+                }
+              },
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000517",
+                "descripcion": "Decir que todo va bien para no preocuparlo",
+                "valoracion": 30.0,
+                "id_paso_siguiente": "e0000000-0000-4000-8000-000000000409",
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000617",
+                    "descripcion": "Se pierde la oportunidad de reorganizar el día",
+                    "impacto": "NEGATIVO",
+                    "tipo": "TIEMPO"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ERROR",
+                  "comentario": "Ocultar el riesgo deja a tu jefe sin información para decidir.",
+                  "recomendacion": "Comparte el riesgo aunque todavía no tengas la solución."
+                }
+              }
+            ]
+          },
+          {
+            "id_paso": "e0000000-0000-4000-8000-000000000409",
+            "orden": 3,
+            "tipo": "CORREO",
+            "titulo": "El cliente pide adelantar",
+            "descripcion": "A las 14:00 llega un correo que cambia el plan.",
+            "contexto": {
+              "remitente": "Sofía Herrera <sofia.herrera@cliente-ejemplo.com>",
+              "asunto": "¿Podemos ver la presentación a las 16:00?",
+              "cuerpo": "Hola. Nos gustaría revisar la presentación dos horas antes de lo previsto. ¿Es posible?"
+            },
+            "opciones": [
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000518",
+                "descripcion": "Proponer un avance a las 16:00 y la versión final a las 18:00",
+                "valoracion": 90.0,
+                "id_paso_siguiente": null,
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000618",
+                    "descripcion": "El cliente acepta y las entregas se cumplen",
+                    "impacto": "POSITIVO",
+                    "tipo": "TIEMPO"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ACIERTO",
+                  "comentario": "Negociar el alcance protege el plazo sin decir que no.",
+                  "recomendacion": "Confirma por escrito qué se entrega en cada horario."
+                }
+              },
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000519",
+                "descripcion": "Aceptar adelantar todo sin revisar tu carga",
+                "valoracion": 50.0,
+                "id_paso_siguiente": null,
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000619",
+                    "descripcion": "La presentación llega a tiempo, pero el informe queda incompleto",
+                    "impacto": "NEGATIVO",
+                    "tipo": "CALIDAD"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "PARCIAL",
+                  "comentario": "Atender al cliente es bueno, pero comprometerte sin revisar tu carga afecta otras entregas.",
+                  "recomendacion": "Revisa tu plan antes de aceptar un cambio de plazo."
+                }
               }
             ]
           }
@@ -279,13 +515,369 @@
             ]
           }
         ]
+      },
+      {
+        "_id": "e0000000-0000-4000-8000-000000000305",
+        "pasos": [
+          {
+            "id_paso": "e0000000-0000-4000-8000-000000000410",
+            "orden": 1,
+            "tipo": "REUNION",
+            "titulo": "Reunión de equipo",
+            "descripcion": "Tienes 20 minutos para anunciar el cambio al nuevo sistema de tickets.",
+            "contexto": {
+              "participantes": [
+                "Tú",
+                "Equipo de soporte (5 personas)"
+              ],
+              "agenda": [
+                "Cambio al nuevo sistema de tickets",
+                "Dudas del equipo"
+              ]
+            },
+            "opciones": [
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000520",
+                "descripcion": "Explicar el motivo y el plan, y abrir espacio a dudas",
+                "valoracion": 90.0,
+                "id_paso_siguiente": "e0000000-0000-4000-8000-000000000411",
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000620",
+                    "descripcion": "El equipo entiende el cambio y hace preguntas concretas",
+                    "impacto": "POSITIVO",
+                    "tipo": "RELACIONAL"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ACIERTO",
+                  "comentario": "Explicar el porqué reduce la resistencia al cambio.",
+                  "recomendacion": "Resume los acuerdos al final de la reunión."
+                }
+              },
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000521",
+                "descripcion": "Anunciar el cambio y cerrar la reunión",
+                "valoracion": 35.0,
+                "id_paso_siguiente": "e0000000-0000-4000-8000-000000000411",
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000621",
+                    "descripcion": "El equipo sale con dudas y molesto",
+                    "impacto": "NEGATIVO",
+                    "tipo": "RELACIONAL"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ERROR",
+                  "comentario": "Un anuncio sin contexto genera rumores.",
+                  "recomendacion": "Deja tiempo para preguntas."
+                }
+              }
+            ]
+          },
+          {
+            "id_paso": "e0000000-0000-4000-8000-000000000411",
+            "orden": 2,
+            "tipo": "CORREO",
+            "titulo": "Dudas por correo",
+            "descripcion": "Después de la reunión llega una pregunta.",
+            "contexto": {
+              "remitente": "Pablo Gómez <pablo.gomez@ejemplo.com>",
+              "asunto": "Dudas sobre el nuevo sistema",
+              "cuerpo": "No me quedó claro qué pasa con los tickets abiertos. ¿Los migramos nosotros?"
+            },
+            "opciones": [
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000522",
+                "descripcion": "Responder con los pasos concretos y compartirlo con todo el equipo",
+                "valoracion": 95.0,
+                "id_paso_siguiente": null,
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000622",
+                    "descripcion": "La migración se hace sin tickets perdidos",
+                    "impacto": "POSITIVO",
+                    "tipo": "CALIDAD"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ACIERTO",
+                  "comentario": "Una respuesta clara para todos evita repetir la misma duda.",
+                  "recomendacion": "Guarda las respuestas en una guía breve."
+                }
+              },
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000523",
+                "descripcion": "Responder solo a Pablo con un mensaje corto",
+                "valoracion": 40.0,
+                "id_paso_siguiente": null,
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000623",
+                    "descripcion": "Otros compañeros preguntan lo mismo durante la semana",
+                    "impacto": "NEUTRO",
+                    "tipo": "TIEMPO"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "PARCIAL",
+                  "comentario": "Resolver una duda individual no llega al resto.",
+                  "recomendacion": "Si la duda es común, compártela con todos."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_id": "e0000000-0000-4000-8000-000000000306",
+        "pasos": [
+          {
+            "id_paso": "e0000000-0000-4000-8000-000000000412",
+            "orden": 1,
+            "tipo": "CONVERSACION",
+            "titulo": "Discusión en el pasillo",
+            "descripcion": "Lucía y Marcos te buscan para que decidas.",
+            "contexto": {
+              "interlocutor": "Lucía y Marcos (compañeros)",
+              "lineas": [
+                {
+                  "quien": "Lucía",
+                  "texto": "Mi tarea es urgente, el cliente la pidió ayer."
+                },
+                {
+                  "quien": "Marcos",
+                  "texto": "La mía bloquea a todo el equipo de desarrollo."
+                }
+              ]
+            },
+            "opciones": [
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000524",
+                "descripcion": "Escuchar a ambos y proponer revisar prioridades juntos",
+                "valoracion": 90.0,
+                "id_paso_siguiente": "e0000000-0000-4000-8000-000000000413",
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000624",
+                    "descripcion": "Ambos aceptan sentarse a revisar",
+                    "impacto": "POSITIVO",
+                    "tipo": "RELACIONAL"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ACIERTO",
+                  "comentario": "Escuchar las dos posturas baja la tensión.",
+                  "recomendacion": "Separa los hechos de las opiniones."
+                }
+              },
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000525",
+                "descripcion": "Darle la razón a quien habló primero",
+                "valoracion": 30.0,
+                "id_paso_siguiente": "e0000000-0000-4000-8000-000000000413",
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000625",
+                    "descripcion": "Marcos se siente ignorado",
+                    "impacto": "NEGATIVO",
+                    "tipo": "RELACIONAL"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ERROR",
+                  "comentario": "Decidir sin escuchar a ambos escala el conflicto.",
+                  "recomendacion": "Escucha a las dos partes antes de opinar."
+                }
+              }
+            ]
+          },
+          {
+            "id_paso": "e0000000-0000-4000-8000-000000000413",
+            "orden": 2,
+            "tipo": "REUNION",
+            "titulo": "Acuerdo de prioridades",
+            "descripcion": "Los tres se reúnen para decidir el orden de trabajo.",
+            "contexto": {
+              "participantes": [
+                "Tú",
+                "Lucía",
+                "Marcos"
+              ],
+              "agenda": [
+                "Impacto de cada tarea",
+                "Orden de atención y responsables"
+              ]
+            },
+            "opciones": [
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000526",
+                "descripcion": "Acordar un criterio de prioridad y dejarlo por escrito",
+                "valoracion": 95.0,
+                "id_paso_siguiente": null,
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000626",
+                    "descripcion": "Ambas tareas avanzan con un orden aceptado",
+                    "impacto": "POSITIVO",
+                    "tipo": "CALIDAD"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ACIERTO",
+                  "comentario": "Un criterio compartido evita la siguiente discusión.",
+                  "recomendacion": "Revisa el acuerdo en una semana."
+                }
+              },
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000527",
+                "descripcion": "Escalar el problema a la gerencia",
+                "valoracion": 40.0,
+                "id_paso_siguiente": null,
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000627",
+                    "descripcion": "La gerencia decide dos días después",
+                    "impacto": "NEUTRO",
+                    "tipo": "TIEMPO"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "PARCIAL",
+                  "comentario": "Escalar es válido cuando no hay acuerdo, pero aquí había margen para resolverlo.",
+                  "recomendacion": "Intenta un acuerdo directo antes de escalar."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "_id": "e0000000-0000-4000-8000-000000000307",
+        "pasos": [
+          {
+            "id_paso": "e0000000-0000-4000-8000-000000000414",
+            "orden": 1,
+            "tipo": "TAREA",
+            "titulo": "Semana con reuniones",
+            "descripcion": "Tu calendario tiene 22 horas de reuniones y dos entregas.",
+            "contexto": {
+              "entregables": [
+                "Reporte mensual",
+                "Revisión de presupuesto"
+              ],
+              "plazo_horas": 16
+            },
+            "opciones": [
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000528",
+                "descripcion": "Bloquear horas de trabajo y declinar reuniones no esenciales",
+                "valoracion": 90.0,
+                "id_paso_siguiente": "e0000000-0000-4000-8000-000000000415",
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000628",
+                    "descripcion": "Recuperas seis horas para trabajo concentrado",
+                    "impacto": "POSITIVO",
+                    "tipo": "TIEMPO"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ACIERTO",
+                  "comentario": "Proteger tiempo para lo importante también es planear.",
+                  "recomendacion": "Revisa tu agenda cada lunes."
+                }
+              },
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000529",
+                "descripcion": "Aceptar todas las reuniones y trabajar de noche",
+                "valoracion": 35.0,
+                "id_paso_siguiente": "e0000000-0000-4000-8000-000000000415",
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000629",
+                    "descripcion": "El cansancio afecta la calidad del reporte",
+                    "impacto": "NEGATIVO",
+                    "tipo": "CALIDAD"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ERROR",
+                  "comentario": "Aceptar todo traslada el problema a tus horas de descanso.",
+                  "recomendacion": "Pregunta si tu presencia es necesaria antes de aceptar."
+                }
+              }
+            ]
+          },
+          {
+            "id_paso": "e0000000-0000-4000-8000-000000000415",
+            "orden": 2,
+            "tipo": "INCIDENTE",
+            "titulo": "Petición urgente",
+            "descripcion": "A mitad de semana llega un pedido que choca con tus entregas.",
+            "contexto": {
+              "cronologia": [
+                {
+                  "momento": "Miércoles 10:00",
+                  "hecho": "Tu jefa pide un análisis extra para el jueves."
+                },
+                {
+                  "momento": "Miércoles 10:05",
+                  "hecho": "Recuerdas que el reporte mensual vence el viernes."
+                }
+              ],
+              "severidad": "MEDIA"
+            },
+            "opciones": [
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000530",
+                "descripcion": "Negociar la fecha del análisis según las prioridades",
+                "valoracion": 95.0,
+                "id_paso_siguiente": null,
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000630",
+                    "descripcion": "Ambas entregas salen a tiempo",
+                    "impacto": "POSITIVO",
+                    "tipo": "TIEMPO"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ACIERTO",
+                  "comentario": "Negociar plazos con datos permite cumplir lo importante.",
+                  "recomendacion": "Muestra tu carga actual al negociar."
+                }
+              },
+              {
+                "id_opcion": "e0000000-0000-4000-8000-000000000531",
+                "descripcion": "Aceptar sin mencionar el reporte",
+                "valoracion": 40.0,
+                "id_paso_siguiente": null,
+                "consecuencias": [
+                  {
+                    "id_consecuencia": "e0000000-0000-4000-8000-000000000631",
+                    "descripcion": "El reporte mensual se retrasa un día",
+                    "impacto": "NEGATIVO",
+                    "tipo": "TIEMPO"
+                  }
+                ],
+                "retroalimentacion": {
+                  "tipo": "ERROR",
+                  "comentario": "Callar el conflicto de plazos provoca un retraso.",
+                  "recomendacion": "Avisa de los conflictos en cuanto aparecen."
+                }
+              }
+            ]
+          }
+        ]
       }
     ],
 
     "evidencias": [
       {
         "_id": "e0000000-0000-4000-8000-000000001101",
-        "descripcion": "Atendió una queja por retraso: respondió rápido, propuso una nueva fecha y recuperó la confianza del cliente.",
+        "descripcion": "Atendió una queja por retraso: respondió rápido, propuso una nueva fecha, avisó a tiempo de un nuevo problema y recuperó la confianza del cliente.",
         "simulacion": { "id_simulacion": "e0000000-0000-4000-8000-000000000301", "titulo": "Cliente molesto por un retraso" },
         "puntuacion": 92.5,
         "habilidades": [
@@ -298,7 +890,16 @@
             "consecuencias": ["El cliente agradece la rapidez y acepta la llamada"], "retroalimentacion_tipo": "ACIERTO" },
           { "secuencia": 2, "paso": { "titulo": "Llamada con el cliente", "tipo": "CONVERSACION" },
             "opcion": "Proponer una nueva fecha y comprometerte a avisar",
-            "consecuencias": ["El cliente acepta la nueva fecha"], "retroalimentacion_tipo": "ACIERTO" }
+            "consecuencias": ["El cliente acepta la nueva fecha"], "retroalimentacion_tipo": "ACIERTO" },
+          { "secuencia": 3, "paso": { "titulo": "Reunión con tu jefa", "tipo": "REUNION" },
+            "opcion": "Explicar el problema con dos alternativas",
+            "consecuencias": ["Tu jefa aprueba una de las alternativas"], "retroalimentacion_tipo": "ACIERTO" },
+          { "secuencia": 4, "paso": { "titulo": "Nuevo aviso del almacén", "tipo": "INCIDENTE" },
+            "opcion": "Avisar hoy al cliente y ofrecer una entrega parcial",
+            "consecuencias": ["El cliente valora el aviso y acepta la entrega parcial"], "retroalimentacion_tipo": "ACIERTO" },
+          { "secuencia": 5, "paso": { "titulo": "Cierre con el cliente", "tipo": "CORREO" },
+            "opcion": "Agradecer, confirmar la entrega y proponer un seguimiento",
+            "consecuencias": ["El cliente confirma que seguirá trabajando con la empresa"], "retroalimentacion_tipo": "ACIERTO" }
         ]
       }
     ]
