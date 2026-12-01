@@ -8,8 +8,8 @@ MATCH (n)
 UNWIND labels(n) AS etiqueta
 WITH etiqueta, count(*) AS n ORDER BY etiqueta
 WITH collect(etiqueta + ':' + n) AS obtenido
-WITH obtenido, ['Evidencia:1', 'Habilidad:3', 'Intento:4', 'Opcion:9', 'Paso:4', 'Progreso:3',
-                'Respuesta:5', 'Simulacion:2', 'Usuario:3'] AS esperado
+WITH obtenido, ['Evidencia:1', 'Habilidad:3', 'Intento:4', 'Opcion:29', 'Paso:14', 'Progreso:3',
+                'Respuesta:10', 'Simulacion:5', 'Usuario:3'] AS esperado
 RETURN 'B1 · nodos por etiqueta' AS prueba, obtenido = esperado AS ok,
        reduce(s = '', x IN obtenido | s + x + ' ') AS detalle;
 
@@ -18,10 +18,10 @@ MATCH (a)-[r]->(b)
 WITH labels(a)[0] + '-' + type(r) + '->' + labels(b)[0] AS patron, count(*) AS n ORDER BY patron
 WITH collect(patron + ':' + n) AS obtenido
 WITH obtenido, ['Evidencia-DEMUESTRA->Habilidad:2', 'Intento-PRODUCE->Evidencia:1',
-                'Intento-REGISTRA->Respuesta:5', 'Opcion-CONDUCE_A->Paso:3', 'Paso-OFRECE->Opcion:9',
-                'Progreso-CORRESPONDE_A->Habilidad:3', 'Respuesta-CORRESPONDE_A->Paso:5',
-                'Respuesta-SELECCIONA->Opcion:5', 'Simulacion-CONTIENE->Paso:4',
-                'Simulacion-DESARROLLA->Habilidad:4', 'Simulacion-TIENE->Intento:4',
+                'Intento-REGISTRA->Respuesta:10', 'Opcion-CONDUCE_A->Paso:18', 'Paso-OFRECE->Opcion:29',
+                'Progreso-CORRESPONDE_A->Habilidad:3', 'Respuesta-CORRESPONDE_A->Paso:10',
+                'Respuesta-SELECCIONA->Opcion:10', 'Simulacion-CONTIENE->Paso:14',
+                'Simulacion-DESARROLLA->Habilidad:7', 'Simulacion-TIENE->Intento:4',
                 'Usuario-GENERA->Evidencia:1', 'Usuario-REALIZA->Intento:4',
                 'Usuario-TIENE_PROGRESO->Progreso:3'] AS esperado
 RETURN 'B2 · relaciones por patrón' AS prueba, obtenido = esperado AS ok,
