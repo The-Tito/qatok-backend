@@ -23,8 +23,8 @@ afterAll(async () => {
 const delGrupo = (grupo: string) => resultado.resultados.filter((r) => r.grupo === grupo);
 
 describe('grafo Neo4j (matriz v2) cargado desde el dataset', () => {
-  it('db:graph:reset construye 34 nodos y 53 relaciones', () => {
-    expect(resultado.grafo).toEqual({ nodos: 34, relaciones: 53 });
+  it('db:graph:reset construye 72 nodos y 116 relaciones', () => {
+    expect(resultado.grafo).toEqual({ nodos: 72, relaciones: 116 });
   });
 
   it.each(['esquema', 'datos', 'integridad', 'consultas'])('pruebas de %s en verde', (grupo) => {

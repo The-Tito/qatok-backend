@@ -37,8 +37,15 @@ const fixture = (suffix: string) => 'e0000000-0000-4000-8000-00000000' + suffix;
 const negotiation = fixture('0301');
 const deliveries = fixture('0302');
 const first = { step_id: fixture('0401'), option_id: fixture('0501') };
-const terminal = { step_id: fixture('0402'), option_id: fixture('0504') };
-const delivery = { step_id: fixture('0404'), option_id: fixture('0508') };
+// Atajo de «Cliente molesto»: esperar (50) lleva a la reunión y minimizar (25) termina: 37.5.
+const shortcut = { step_id: fixture('0401'), option_id: fixture('0502') };
+const terminal = { step_id: fixture('0403'), option_id: fixture('0507') };
+// «Tres entregas» tiene 3 pasos; el último (90) cierra con (90 + 85 + 90) / 3 = 88.33.
+const deliveryPath = [
+  { step_id: fixture('0404'), option_id: fixture('0508') },
+  { step_id: fixture('0408'), option_id: fixture('0516') },
+];
+const delivery = { step_id: fixture('0409'), option_id: fixture('0518') };
 let admin: Client;
 let schema: string;
 let connections: Conexiones;
@@ -173,7 +180,7 @@ describe('F2 attempts', () => {
     const wrong = await respond(bruno, id, { ...first, option_id: terminal.option_id });
     expect(wrong.status).toBe(400);
     expect(wrong.body.error.code).toBe('OPTION_NOT_IN_STEP');
-    const results = await Promise.all([respond(bruno, id, first), respond(bruno, id, first)]);
+    const results = await Promise.all([respond(bruno, id, shortcut), respond(bruno, id, shortcut)]);
     expect(results.map(({ status }) => status).sort()).toEqual([201, 409]);
     expect(results.find(({ status }) => status === 409)?.body.error.code).toBe('STEP_NOT_CURRENT');
     const advance = ResponseRecorded.parse(results.find(({ status }) => status === 201)?.body);
@@ -196,7 +203,7 @@ describe('F2 attempts', () => {
     expect(finished.status).toBe(201);
     const parsed = ResponseRecorded.parse(finished.body);
     expect(parsed).toMatchObject({
-      attempt: { status: 'COMPLETED', score: 92.5 },
+      attempt: { status: 'COMPLETED', score: 37.5 },
       response: { sequence: 2 },
       next_step: null,
       synchronization: { graph: 'APPLIED' },
@@ -214,6 +221,9 @@ describe('F2 attempts', () => {
 
   it('serializes a terminal response and abandonment', async () => {
     const { attempt } = AttemptStarted.parse((await start(bruno, deliveries)).body);
+    for (const step of deliveryPath) {
+      expect((await respond(bruno, attempt.id, step)).status).toBe(201);
+    }
     const [response, abandoned] = await Promise.all([
       respond(bruno, attempt.id, delivery),
       abandon(bruno, attempt.id),
@@ -222,19 +232,26 @@ describe('F2 attempts', () => {
     if (response.status === 201) {
       expect(abandoned.status).toBe(409);
       expect(read).toMatchObject({
-        attempt: { status: 'COMPLETED', score: 90 },
-        responses: [{ sequence: 1 }],
+        attempt: { status: 'COMPLETED', score: 88.33 },
+        responses: [{ sequence: 1 }, { sequence: 2 }, { sequence: 3 }],
       });
     } else {
       expect(response.status).toBe(409);
       expect(abandoned.status).toBe(200);
-      expect(read).toMatchObject({ attempt: { status: 'ABANDONED', score: null }, responses: [] });
+      expect(read).toMatchObject({
+        attempt: { status: 'ABANDONED', score: null },
+        responses: [{ sequence: 1 }, { sequence: 2 }],
+      });
     }
     expect(read.current_step).toBeNull();
   });
 
   it('rolls back on MongoDB failure and keeps the answer when Neo4j is unavailable', async () => {
     const { attempt } = AttemptStarted.parse((await start(bruno, deliveries)).body);
+    const previous: ReturnType<typeof ResponseRecorded.parse>['response'][] = [];
+    for (const step of deliveryPath) {
+      previous.push(ResponseRecorded.parse((await respond(bruno, attempt.id, step)).body).response);
+    }
     const unavailable = crearConexiones({ ...environment, MONGO_PORT: 6, DB_TIMEOUT_MS: 250 });
     try {
       const result = await respond(bruno, attempt.id, delivery, makeApp(unavailable.mongo));
@@ -248,7 +265,7 @@ describe('F2 attempts', () => {
     }
     expect(AttemptDetail.parse((await detail(bruno, attempt.id)).body)).toMatchObject({
       attempt: { status: 'IN_PROGRESS' },
-      responses: [],
+      responses: previous,
     });
 
     failGraph = true;
@@ -259,8 +276,8 @@ describe('F2 attempts', () => {
     const confirmed = ResponseRecorded.parse(recorded.body);
     expect(confirmed.synchronization.graph).toBe('PENDING');
     expect(AttemptDetail.parse((await detail(bruno, attempt.id)).body)).toMatchObject({
-      attempt: { status: 'COMPLETED', score: 90 },
-      responses: [confirmed.response],
+      attempt: { status: 'COMPLETED', score: 88.33 },
+      responses: [...previous, confirmed.response],
     });
     const ids = confirmed.synchronization.event_ids;
     const outbox = crearOutboxRepository(connections.postgres);
@@ -269,11 +286,13 @@ describe('F2 attempts', () => {
     expect(await outbox.estanAplicados(ids)).toBe(true);
     const { records } = await connections.neo4j.executeQuery(
       `MATCH (i:Intento {id_intento: $id})-[:REGISTRA]->(r:Respuesta)
-       RETURN i.estado AS status, i.puntuacion AS score, r.id_respuesta AS responseId`,
+       RETURN i.estado AS status, i.puntuacion AS score, r.id_respuesta AS responseId
+       ORDER BY r.secuencia`,
       { id: attempt.id },
     );
     expect(records.map((record) => record.toObject())).toEqual([
-      { status: 'COMPLETADO', score: 90, responseId: confirmed.response.id },
+      ...previous.map(({ id }) => ({ status: 'COMPLETADO', score: 88.33, responseId: id })),
+      { status: 'COMPLETADO', score: 88.33, responseId: confirmed.response.id },
     ]);
   });
 });

@@ -46,11 +46,11 @@ npm run test:integration    # incluye tests/integration/grafo.test.ts (las misma
 
 | Concepto | Valor y derivación |
 |---|---|
-| Grafo | 34 nodos y 53 relaciones (la simulación 0303 en BORRADOR no se proyecta) |
+| Grafo | 72 nodos y 116 relaciones (las simulaciones 0303 y 0304 en BORRADOR no se proyectan) |
 | Progreso de Ana | Comunicación efectiva = (0.6·92.5 + 0.3·40) / 0.9 = **75**. Resolución de conflictos = **92.5** (último intento de 0301: 0701). Gestión del tiempo = **40** (0702) |
-| C-01 | Ana: solo «Tres entregas para mañana» (Gestión del tiempo 40 < 60; prioridad 0.7·20 = 14). Bruno, sin progreso: 0301 (0.6·70 + 0.4·60 = 66) y 0302 (0.7·60 + 0.3·50 = 57); con `limite` 1, solo 0301 |
+| C-01 | Ana: «Agenda saturada» (1·(65 − 40) = 25) y «Tres entregas para mañana» (0.7·(60 − 40) = 14); «Explicar un cambio al equipo» ya no aparece porque Comunicación 75 ≥ 70. Bruno, sin progreso: las 5 publicadas, 0305 (70), 0301 (0.6·70 + 0.4·60 = 66), 0307 y 0306 (65, empate resuelto por título) y 0302 (0.7·60 + 0.3·50 = 57); con `limite` 1, solo 0305 |
 | C-02 | Ana: Resolución de conflictos y Comunicación efectiva = FORTALEZA (75 ≥ 75). Gestión del tiempo = ÁREA DE MEJORA (sin `nivel_objetivo`, usa el nivel esperado 60) |
-| C-03 | Ana, intento 0701: 2 decisiones (ACIERTO, ACIERTO). Intento 0704 EN_CURSO: sin decisiones. Bruno no ve el intento de Ana (sin filas) |
+| C-03 | Ana, intento 0701: 5 decisiones, todas ACIERTO. Intento 0704 EN_CURSO: sin decisiones. Bruno no ve el intento de Ana (sin filas) |
 | C-04 | La evidencia 1101 demuestra Comunicación efectiva y Resolución de conflictos, no Gestión del tiempo |
 | C-05 | Ana, Comunicación efectiva: 37.5 → 92.5 → 40 y nivel 75. El intento EN_CURSO no cuenta. Bruno: sin nivel ni puntos. Habilidad inexistente: sin filas |
 

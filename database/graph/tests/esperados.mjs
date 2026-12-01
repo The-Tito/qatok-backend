@@ -13,6 +13,9 @@ const RESOLUCION = id('0202');
 const GESTION = id('0203');
 const CLIENTE = { id_simulacion: id('0301'), titulo: 'Cliente molesto por un retraso' };
 const ENTREGAS = { id_simulacion: id('0302'), titulo: 'Tres entregas para mañana' };
+const CAMBIO = { id_simulacion: id('0305'), titulo: 'Explicar un cambio al equipo' };
+const DESACUERDO = { id_simulacion: id('0306'), titulo: 'Dos compañeros en desacuerdo' };
+const AGENDA = { id_simulacion: id('0307'), titulo: 'Agenda saturada' };
 
 const decision = ([secuencia, paso, orden, opcion, tipo]) => ({
   secuencia,
@@ -25,22 +28,26 @@ const decision = ([secuencia, paso, orden, opcion, tipo]) => ({
 export const CASOS = [
   {
     consulta: 'C-01-recomendaciones.cypher',
-    caso: 'C-01 Ana: solo Tres entregas (Gestión del tiempo 40 < 60); ninguna en BORRADOR',
+    caso: 'C-01 Ana: solo las de Gestión del tiempo (40 < 65 y 40 < 60); Comunicación 75 ya supera 70',
     parametros: { idUsuario: ANA, limite: 10 },
     esperado: [
+      { simulacion: AGENDA, habilidades_a_reforzar: ['Gestión del tiempo'], prioridad: 25 },
       { simulacion: ENTREGAS, habilidades_a_reforzar: ['Gestión del tiempo'], prioridad: 14 },
     ],
   },
   {
     consulta: 'C-01-recomendaciones.cypher',
-    caso: 'C-01 Bruno (sin progreso): las 2 publicadas, nivel 0 en todo',
+    caso: 'C-01 Bruno (sin progreso): las 5 publicadas, nivel 0 en todo; empate por título',
     parametros: { idUsuario: BRUNO, limite: 10 },
     esperado: [
+      { simulacion: CAMBIO, habilidades_a_reforzar: ['Comunicación efectiva'], prioridad: 70 },
       {
         simulacion: CLIENTE,
         habilidades_a_reforzar: ['Comunicación efectiva', 'Resolución de conflictos'],
         prioridad: 66,
       },
+      { simulacion: AGENDA, habilidades_a_reforzar: ['Gestión del tiempo'], prioridad: 65 },
+      { simulacion: DESACUERDO, habilidades_a_reforzar: ['Resolución de conflictos'], prioridad: 65 },
       {
         simulacion: ENTREGAS,
         habilidades_a_reforzar: ['Gestión del tiempo', 'Comunicación efectiva'],
@@ -53,11 +60,7 @@ export const CASOS = [
     caso: 'C-01 Bruno con límite 1: solo la de mayor prioridad',
     parametros: { idUsuario: BRUNO, limite: 1 },
     esperado: [
-      {
-        simulacion: CLIENTE,
-        habilidades_a_reforzar: ['Comunicación efectiva', 'Resolución de conflictos'],
-        prioridad: 66,
-      },
+      { simulacion: CAMBIO, habilidades_a_reforzar: ['Comunicación efectiva'], prioridad: 70 },
     ],
   },
   {
@@ -71,7 +74,7 @@ export const CASOS = [
         nivel_actual: 92.5,
         objetivo: 70,
         clasificacion: 'FORTALEZA',
-        aciertos: 2,
+        aciertos: 5,
         parciales: 1,
         errores: 1,
       },
@@ -81,9 +84,9 @@ export const CASOS = [
         nivel_actual: 75,
         objetivo: 75,
         clasificacion: 'FORTALEZA',
-        aciertos: 2,
-        parciales: 1,
-        errores: 2,
+        aciertos: 5,
+        parciales: 2,
+        errores: 3,
       },
       {
         id_habilidad: GESTION,
@@ -92,8 +95,8 @@ export const CASOS = [
         objetivo: 60,
         clasificacion: 'AREA_DE_MEJORA',
         aciertos: 0,
-        parciales: 0,
-        errores: 1,
+        parciales: 1,
+        errores: 2,
       },
     ],
   },
@@ -105,7 +108,7 @@ export const CASOS = [
   },
   {
     consulta: 'C-03-recorrido.cypher',
-    caso: 'C-03 Ana, intento 0701: 2 decisiones ordenadas por secuencia',
+    caso: 'C-03 Ana, intento 0701: 5 decisiones ordenadas por secuencia',
     parametros: { idUsuario: ANA, idIntento: id('0701') },
     esperado: [
       {
@@ -120,6 +123,9 @@ export const CASOS = [
         decisiones: [
           [1, '0401', 1, '0501', 'ACIERTO'],
           [2, '0402', 2, '0504', 'ACIERTO'],
+          [3, '0403', 3, '0506', 'ACIERTO'],
+          [4, '0406', 4, '0512', 'ACIERTO'],
+          [5, '0407', 5, '0514', 'ACIERTO'],
         ].map(decision),
       },
     ],
