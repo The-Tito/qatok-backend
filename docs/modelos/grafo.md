@@ -169,4 +169,4 @@ El [modelo conceptual común](conceptual.md) conserva las 12 entidades y 17 rela
 
 - **Relacional (PostgreSQL, B):** cada id del grafo es la clave primaria de su tabla, y cada relación copiada es una clave foránea (`intento.id_usuario` → REALIZA, `respuesta.id_opcion` → SELECCIONA, etc.) o la tabla `simulacion_habilidad` (DESARROLLA). Ningún nodo copiado existe en el grafo sin su registro en PostgreSQL (matriz, regla 2).
 - **Documental (MongoDB, C):** `id_paso`, `orden`, `id_opcion`, `id_paso_siguiente` (→ CONDUCE_A) y el `tipo` de la retroalimentación salen de `contenidos_simulacion`. Como el contenido publicado es inmutable (D-19), esta parte del grafo no cambia después de publicar.
-- **Datos esperados con el dataset común:** 34 nodos y 53 relaciones (B1 y B2), sin la simulación 0303 en BORRADOR (B6).
+- **Datos esperados con el dataset común:** 72 nodos y 116 relaciones (B1 y B2), sin las simulaciones 0303 y 0304 en BORRADOR (B6).

@@ -96,7 +96,7 @@ Cada consulta es una pregunta que la aplicación necesita responder para funcion
 
 - **Para qué sirve:** la pantalla de inicio, que sugiere qué practicar ahora.
 - **Cómo la responde el grafo:** parte del usuario, mira su nivel en cada habilidad y busca las simulaciones publicadas que desarrollan las habilidades donde está por debajo de lo esperado. Ordena por dónde más le falta.
-- **Ejemplo:** a Ana le recomienda primero *Tres entregas para mañana*, porque está en 40 en *Gestión del tiempo* y se esperan 60. A Bruno, que es nuevo, le muestra todas las simulaciones publicadas. Una simulación en borrador nunca aparece.
+- **Ejemplo:** a Ana le recomienda *Agenda saturada* y *Tres entregas para mañana*, porque está en 40 en *Gestión del tiempo* y esas simulaciones esperan 65 y 60. *Explicar un cambio al equipo* no aparece porque su *Comunicación efectiva* (75) ya supera el 70 esperado. A Bruno, que es nuevo, le muestra todas las simulaciones publicadas; si juega bien *Cliente molesto por un retraso*, desaparecen esa simulación y las extras de *Comunicación* y *Conflictos* aunque no las haya jugado. Una simulación en borrador nunca aparece.
 
 ### C-02 · ¿En qué es bueno y en qué debe mejorar?
 

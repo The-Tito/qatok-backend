@@ -41,7 +41,14 @@ const environment = cargarEntorno();
 const basePath = '/api/attempts';
 const fixture = (suffix: string) => 'e0000000-0000-4000-8000-00000000' + suffix;
 const deliveries = fixture('0302');
-const delivery = { step_id: fixture('0404'), option_id: fixture('0508') };
+// «Tres entregas» tiene 3 pasos; el mejor recorrido da (90 + 85 + 90) / 3 = 88.33.
+const deliveryPath = [
+  { step_id: fixture('0404'), option_id: fixture('0508') },
+  { step_id: fixture('0408'), option_id: fixture('0516') },
+];
+const delivery = { step_id: fixture('0409'), option_id: fixture('0518') };
+// Simulación extra que solo desarrolla Gestión del tiempo (nivel esperado 65).
+const busyAgenda = fixture('0307');
 const originalEvidence = fixture('1101');
 const communication = fixture('0201');
 const timeManagement = fixture('0203');
@@ -167,7 +174,10 @@ describe('F3a profile and evidence', () => {
         }),
       ]),
     );
-    expect(view.recommendations.map(({ simulation }) => simulation.id)).toContain(deliveries);
+    expect(view.recommendations.map(({ simulation }) => simulation.id)).toEqual([
+      busyAgenda,
+      deliveries,
+    ]);
     expect(view.recent_evidence[0]).toMatchObject({
       id: originalEvidence,
       description: expect.any(String),
@@ -206,12 +216,22 @@ describe('F3a profile and evidence', () => {
 
   it('updates a recommendation after an actual F2 response and returns the complete path while projection is pending', async () => {
     const before = Profile.parse((await profile(bruno)).body);
-    expect(before.recommendations.map(({ simulation }) => simulation.id)).toContain(deliveries);
+    expect(before.recommendations.map(({ simulation }) => simulation.id)).toEqual(
+      expect.arrayContaining([deliveries, busyAgenda]),
+    );
     const started = await request(app)
       .post(basePath)
       .set('Authorization', bruno)
       .send({ simulation_id: deliveries });
     const { attempt } = AttemptStarted.parse(started.body);
+    for (const step of deliveryPath) {
+      const answered = await request(app)
+        .post(basePath + '/' + attempt.id + '/responses')
+        .set('Authorization', bruno)
+        .send(step);
+      expect(answered.status).toBe(201);
+    }
+    await synchronization.procesarPendientes();
     failGraph = true;
     try {
       const answered = await request(app)
@@ -224,10 +244,10 @@ describe('F3a profile and evidence', () => {
       expect(pending.pending_sync_count).toBe(2);
       expect(pending.recommendations.map(({ simulation }) => simulation.id)).toContain(deliveries);
       const journey = AttemptPath.parse((await path(bruno, attempt.id)).body);
-      expect(journey.attempt).toMatchObject({ status: 'COMPLETED', score: 90 });
+      expect(journey.attempt).toMatchObject({ status: 'COMPLETED', score: 88.33 });
       expect(journey.graph_pending).toBe(true);
-      expect(journey.decisions).toHaveLength(1);
-      expect(journey.decisions[0]).toMatchObject({
+      expect(journey.decisions).toHaveLength(3);
+      expect(journey.decisions[2]).toMatchObject({
         step: { id: delivery.step_id, title: expect.any(String) },
         option: { id: delivery.option_id, description: expect.any(String) },
         feedback: { comment: expect.any(String) },
@@ -239,9 +259,15 @@ describe('F3a profile and evidence', () => {
     await synchronization.procesarPendientes();
     const after = Profile.parse((await profile(bruno)).body);
     expect(after.pending_sync_count).toBe(0);
-    expect(after.recommendations.map(({ simulation }) => simulation.id)).not.toContain(deliveries);
+    // Gestión del tiempo sube a 88.33: deja de recomendarse la simulación jugada y también la
+    // extra de esa habilidad, aunque Bruno no la haya jugado.
+    const remaining = after.recommendations.map(({ simulation }) => simulation.id);
+    expect(remaining).not.toContain(deliveries);
+    expect(remaining).not.toContain(busyAgenda);
     expect(after.skills).toEqual(
-      expect.arrayContaining([expect.objectContaining({ id: timeManagement, current_level: 90 })]),
+      expect.arrayContaining([
+        expect.objectContaining({ id: timeManagement, current_level: 88.33 }),
+      ]),
     );
     expect(AttemptPath.parse((await path(bruno, attempt.id)).body).graph_pending).toBe(false);
   });
@@ -264,7 +290,7 @@ describe('F3a profile and evidence', () => {
     expect(before.content).toMatchObject({
       score: 40,
       simulation: { id: deliveries },
-      decisions: [{ sequence: 1 }],
+      decisions: [{ sequence: 1 }, { sequence: 2 }, { sequence: 3 }],
     });
     const updated = EvidenceUpdate.parse(
       (await patch(ana, id, { title: 'Evidencia revisada', visibility: 'PUBLIC' })).body,

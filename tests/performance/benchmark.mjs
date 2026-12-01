@@ -71,8 +71,9 @@ const measurementStart = new Trend('measurement_start_ms');
 const measurementEnd = new Gauge('measurement_end_ms');
 const fixture = (suffix) => 'e0000000-0000-4000-8000-00000000' + suffix;
 const simulationId = fixture('0301');
-const first = { step_id: fixture('0401'), option_id: fixture('0501') };
-const terminal = { step_id: fixture('0402'), option_id: fixture('0504') };
+// Recorrido corto de «Cliente molesto» (2 decisiones): esperar lleva a la reunión y minimizar termina.
+const first = { step_id: fixture('0401'), option_id: fixture('0502') };
+const terminal = { step_id: fixture('0403'), option_id: fixture('0507') };
 
 function login(user) {
   const response = http.post(
