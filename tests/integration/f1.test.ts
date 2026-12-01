@@ -260,9 +260,9 @@ describe('F1 API contract', () => {
     const list = () => request(app).get('/api/simulations').set('Authorization', authorize(token));
     const first = SimulationCatalog.parse((await list().query({ limit: 1, offset: 0 })).body);
     expect(first.items).toHaveLength(1);
-    expect(first.total).toBe(2);
+    expect(first.total).toBe(5);
     const empty = SimulationCatalog.parse((await list().query({ limit: 1, offset: 100 })).body);
-    expect(empty).toEqual({ items: [], total: 2 });
+    expect(empty).toEqual({ items: [], total: 5 });
     const item = first.items[0];
     const skill = item?.skills[0];
     if (!item || !skill)

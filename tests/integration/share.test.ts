@@ -174,7 +174,7 @@ describe('F3b evidence sharing', () => {
       owner: { name: 'Ana López' },
       content: { score: 92.5, simulation: { title: 'Cliente molesto por un retraso' } },
     });
-    expect(evidence.content.decisions).toHaveLength(2);
+    expect(evidence.content.decisions).toHaveLength(5);
     expect(logs).toContain('/api/public/evidence/[OCULTO]');
     expect(logs).not.toContain(activeToken);
   });

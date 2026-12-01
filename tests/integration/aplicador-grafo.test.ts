@@ -104,9 +104,9 @@ describe('el dataset como eventos', () => {
     await construirConEventos();
   }, 60_000);
 
-  it('construye exactamente el grafo de db:graph:reset (34 nodos, 53 relaciones)', async () => {
+  it('construye exactamente el grafo de db:graph:reset (72 nodos, 116 relaciones)', async () => {
     const obtenido = await foto();
-    expect(esperado).toHaveLength(34 + 53);
+    expect(esperado).toHaveLength(72 + 116);
     expect(obtenido).toEqual(esperado);
   });
 
@@ -218,6 +218,6 @@ describe('eventos sobre el grafo cargado', () => {
     // En el dataset todos los intentos son de Ana.
     expect(await contar('MATCH (n) WHERE n:Intento OR n:Respuesta OR n:Progreso')).toBe(0);
     expect(await contar('MATCH (:Usuario)')).toBe(2);
-    expect(await contar('MATCH (:Paso)')).toBe(4); // el contenido publicado no se toca
+    expect(await contar('MATCH (:Paso)')).toBe(14); // el contenido publicado no se toca
   });
 });
