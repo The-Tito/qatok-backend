@@ -210,12 +210,13 @@ La [evidencia de E8](docs/pruebas/README.md) registra los siete tipos de prueba 
 | [Plan de trabajo](context/plan-trabajo.md) | Perfiles del equipo, fases y tareas |
 | [Cómo trabajamos](context/como-trabajar.md) | Del tablero al merge: el paso a paso del día a día |
 | [Convenciones](context/convenciones.md) | Nombres, identificadores, formatos, reglas de la API y de git |
+| [Arquitectura y selección tecnológica](docs/arquitectura.md) | Capas, comparación del stack, sincronización y seguridad |
 | [Matriz de propiedad de datos](docs/modelos/matriz-propiedad.md) | Qué dato vive en qué base y cómo se sincroniza |
 | [Modelo conceptual (E2)](docs/modelos/conceptual.md) · [Diccionario de datos](docs/modelos/diccionario.md) | Entidades, cardinalidades, reglas y enlaces a los tres modelos lógicos |
 | [Análisis de alternativas](docs/modelos/analisis-matriz.md) | Por qué esta arquitectura y no otra |
 | [Contrato de la API](docs/api/contrato-v0.md) | Endpoints, entradas, salidas y errores |
 | [Catálogo de operaciones y consultas (E5)](docs/api/catalogo-operaciones.md) | Casos normales, límite y de error con evidencia de las tres bases |
-| [Decisiones de modelado](docs/decisiones-modelado.md) | Registro de decisiones DEC-01 a DEC-24 |
+| [Decisiones de modelado](docs/decisiones-modelado.md) | Registro de decisiones DEC-01 a DEC-30 |
 | [Evidencia de verificación (E8)](docs/pruebas/README.md) | Siete tipos de prueba, resultados y reproducción en Docker |
 | [Grafo de conocimiento](docs/KG.json) | Dominio completo del proyecto (v1.2) |
 | [Guía del profesor](context/guia/Guia_Proyecto_Final_Bases_Datos.pdf) | Requisitos del proyecto final |
