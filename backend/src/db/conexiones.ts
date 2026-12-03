@@ -5,6 +5,7 @@
  *
  * Solo los repositorios usan estos clientes (convenciones §6.1).
  */
+import { readFileSync } from 'node:fs';
 import { MongoClient, type Db } from 'mongodb';
 import neo4j, { type Driver } from 'neo4j-driver';
 import pg from 'pg';
@@ -19,6 +20,23 @@ export interface Conexiones {
   neo4j: Driver;
 }
 
+/** TLS de pg según POSTGRES_SSL: sin TLS, cifrado sin verificar o cifrado con la CA dada. */
+export function opcionesSslPostgres(e: Entorno): pg.PoolConfig['ssl'] {
+  if (e.POSTGRES_SSL === 'off') return undefined;
+  if (e.POSTGRES_SSL === 'require') return { rejectUnauthorized: false };
+  return { rejectUnauthorized: true, ca: readFileSync(e.POSTGRES_SSL_CA ?? '', 'utf8') };
+}
+
+/**
+ * URI de MongoDB sin credenciales: MONGO_URI (servicio administrado, TLS implícito en +srv)
+ * o la armada con host y puerto (local). Las credenciales van siempre en las opciones.
+ */
+export function uriMongo(e: Entorno): string {
+  if (e.MONGO_URI !== undefined) return e.MONGO_URI;
+  const host = e.MONGO_HOST === '::1' ? '[::1]' : e.MONGO_HOST;
+  return `mongodb://${host}:${e.MONGO_PORT}/`;
+}
+
 export function crearConexiones(e: Entorno): Conexiones {
   const postgres = new pg.Pool({
     host: e.POSTGRES_HOST,
@@ -28,16 +46,17 @@ export function crearConexiones(e: Entorno): Conexiones {
     password: e.POSTGRES_PASSWORD,
     max: 10,
     connectionTimeoutMillis: e.DB_TIMEOUT_MS,
+    ssl: opcionesSslPostgres(e),
   });
   // Un error de un cliente inactivo (p. ej. la base se reinició) no debe tumbar el proceso.
   postgres.on('error', () => undefined);
 
-  const usuario = encodeURIComponent(e.MONGO_USER);
-  const clave = encodeURIComponent(e.MONGO_PASSWORD);
-  const cliente = new MongoClient(
-    `mongodb://${usuario}:${clave}@${e.MONGO_HOST}:${e.MONGO_PORT}/?authSource=admin`,
-    { serverSelectionTimeoutMS: e.DB_TIMEOUT_MS, connectTimeoutMS: e.DB_TIMEOUT_MS },
-  );
+  const cliente = new MongoClient(uriMongo(e), {
+    auth: { username: e.MONGO_USER, password: e.MONGO_PASSWORD },
+    authSource: 'admin',
+    serverSelectionTimeoutMS: e.DB_TIMEOUT_MS,
+    connectTimeoutMS: e.DB_TIMEOUT_MS,
+  });
 
   const driver = neo4j.driver(
     `bolt://${e.NEO4J_HOST}:${e.NEO4J_BOLT_PORT}`,

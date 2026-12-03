@@ -258,6 +258,18 @@ Todos los entregables se crean en `entregables/`. Los razonamientos de verificac
 - PostgreSQL es su dueño. Neo4j y las instantáneas de MongoDB no lo guardan: la API lo une desde PostgreSQL al responder perfil y detalle de evidencia. El evento `HABILIDAD_GUARDADA` no cambia.
 - **Estado:** adoptada (acordada con la interfaz). La página pública de evidencia no lo incluye.
 
+### DEC-30 — Despliegue híbrido: servicios administrados para lo que no se reconstruye
+
+- PostgreSQL, que es la fuente de verdad, se despliega en Amazon RDS: es privado dentro de la VPC, exige TLS con validación de la CA y tiene respaldos automáticos con recuperación a un momento dado.
+- MongoDB, que guarda el contenido y las instantáneas que no se derivan de otra base, se despliega en MongoDB Atlas, alojado en AWS us-east-1, con lista de IP. Como el plan gratuito no tiene respaldos administrados, se programa un volcado diario.
+- Neo4j se queda junto a la API, accesible solo desde la propia máquina, porque es una proyección que se reconstruye desde PostgreSQL y MongoDB.
+- Se descartaron:
+  - Las tres bases administradas: AuraDB Free se pausa a las 72 h sin actividad, no limita el acceso por IP y no tiene respaldos.
+  - Lambda: el procesador del outbox necesita un proceso permanente.
+  - DocumentDB y Neptune: compatibilidad parcial y costo.
+- La API admite `MONGO_URI` (sin credenciales) y `POSTGRES_SSL`/`POSTGRES_SSL_CA`. Los valores locales no cambian. La reparación con `--apply` y los reinicios siguen rechazando bases remotas.
+- **Estado:** adoptada (2026-12-02) para el despliegue de evaluación, que dura una semana. El EC2 sigue siendo un punto único de falla (riesgo aceptado).
+
 ---
 
 ## Verificación de este documento

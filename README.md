@@ -243,6 +243,17 @@ Las reglas completas están en [convenciones §7](context/convenciones.md).
 
 La ejecución local con datos de prueba está documentada. La instalación cruzada entre integrantes y el ensayo de demostración quedan pendientes para después de la entrega.
 
+## Bases administradas en la nube
+
+La API también se conecta a servicios administrados sin cambiar código, solo el `.env`. El despliegue híbrido usa PostgreSQL en Amazon RDS y MongoDB en Atlas, y deja Neo4j junto a la API porque es una proyección reconstruible.
+
+| Variable | Valor local (predeterminado) | Servicio administrado |
+|---|---|---|
+| `POSTGRES_SSL` | `off` | `verify`, con `POSTGRES_SSL_CA` apuntando a la CA del proveedor (en RDS, `global-bundle.pem`) |
+| `MONGO_URI` | sin definir: se usan `MONGO_HOST` y `MONGO_PORT` | `mongodb+srv://<cluster>.mongodb.net/?retryWrites=true&w=majority`, **sin credenciales**; el usuario y la contraseña siguen en `MONGO_USER` y `MONGO_PASSWORD` |
+
+Los scripts `db:*:reset` y la reparación con `--apply` solo trabajan sobre bases locales y rechazan las remotas. Para llevar datos a un servicio administrado se usan `pg_dump` y `pg_restore`, y `mongodump` y `mongorestore`.
+
 ## Solución de problemas
 
 | Síntoma | Causa probable y solución |
