@@ -13,7 +13,8 @@ async function main() {
   if (
     values.apply &&
     (entorno.NODE_ENV === 'production' ||
-      ![entorno.POSTGRES_HOST, entorno.MONGO_HOST, entorno.NEO4J_HOST].every((host) =>
+      entorno.MONGO_URI !== undefined ||
+      ![entorno.POSTGRES_HOST, entorno.MONGO_HOST ?? '', entorno.NEO4J_HOST].every((host) =>
         local.has(host),
       ))
   ) {

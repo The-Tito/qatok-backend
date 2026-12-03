@@ -258,6 +258,19 @@ Todos los entregables se crean en `entregables/`. Los razonamientos de verificac
 - PostgreSQL es su dueño. Neo4j y las instantáneas de MongoDB no lo guardan: la API lo une desde PostgreSQL al responder perfil y detalle de evidencia. El evento `HABILIDAD_GUARDADA` no cambia.
 - **Estado:** adoptada (acordada con la interfaz). La página pública de evidencia no lo incluye.
 
+### DEC-30 — Despliegue de evaluación: MongoDB en Atlas; PostgreSQL y Neo4j junto a la API
+
+- MongoDB, que guarda el contenido y las instantáneas que no se derivan de otra base, se despliega en MongoDB Atlas (plan gratuito, alojado en AWS us-east-1): conjunto de réplicas de 3 nodos con lista de IP.
+- PostgreSQL y Neo4j se quedan en la instancia EC2, accesibles solo desde la propia máquina. PostgreSQL se respalda con un volcado diario copiado fuera de AWS. Neo4j es una proyección que se reconstruye desde PostgreSQL y MongoDB.
+- La instancia baja de `m7i-flex.large` a `t3.small` según la memoria medida.
+- Se evaluó y descartó llevar también PostgreSQL a Amazon RDS. El plan gratuito de la cuenta rechazó la instancia porque el cupo de RDS estaba ocupado y la retención de respaldos está limitada a 1 día. Pasar la cuenta al plan de pago quitaba esas restricciones, pero es irreversible y afecta a toda la cuenta. La API ya admite RDS (`POSTGRES_SSL`), así que adoptarlo sería un cambio de configuración.
+- Otras opciones descartadas:
+  - AuraDB Free: se pausa a las 72 h sin actividad, no tiene lista de IP ni respaldos.
+  - Lambda: el outbox necesita un proceso permanente.
+  - DocumentDB y Neptune: compatibilidad parcial y costo.
+- La API admite `MONGO_URI` (sin credenciales) y `POSTGRES_SSL`/`POSTGRES_SSL_CA`. Los valores locales no cambian. La reparación con `--apply` y los reinicios siguen rechazando bases remotas.
+- **Estado:** adoptada (2026-12-03) para el despliegue de evaluación, que dura una semana. La instancia sigue siendo un punto único de falla (riesgo aceptado).
+
 ---
 
 ## Verificación de este documento
