@@ -172,7 +172,7 @@ Comparación completa en `analisis-matriz.md` §3.
 |---|---|---|---|
 | **Docker Compose** | Las 3 bases con un comando, iguales en las 3 máquinas y en CI | Requiere Docker Desktop | **Elegida** (D-20) |
 | Instalación local de cada motor | Sin Docker | Versiones distintas en cada máquina; la instalación cruzada (puerta 4) fallaría | Descartada |
-| Servicios gestionados (Neon, Atlas, Aura) | Sin servidores propios | Tres cuentas y credenciales que compartir; no hace falta para desarrollar | **Pendiente**: opción para el despliegue (E8) |
+| Servicios gestionados (Neon, Atlas, Aura) | Sin servidores propios | Tres cuentas y credenciales que compartir; no hace falta para desarrollar | Descartada para desarrollar. En el despliegue de evaluación solo MongoDB usa Atlas ([DEC-30](decisiones-modelado.md#dec-30--despliegue-de-evaluación-mongodb-en-atlas-postgresql-y-neo4j-junto-a-la-api)) |
 
 ## 6. Fuente de verdad y sincronización
 
@@ -288,5 +288,6 @@ sequenceDiagram
 | D-20 | Stack: Express + TypeScript, Next.js que solo consume la API, Docker Compose | ADOPTADA |
 | D-21 | Puntuación del intento = promedio de las valoraciones elegidas | PROPUESTA (P-03) |
 | DEC-25 | Fórmula de `Progreso.nivel_actual` (último intento completado por simulación, ponderado por peso) | PROPUESTA (P-03) |
+| DEC-30 | Despliegue de evaluación: MongoDB en Atlas; PostgreSQL y Neo4j junto a la API | ADOPTADA |
 
-**Pendientes que afectan a la arquitectura:** P-04 (ciclos entre pasos), P-10 (seguridad), P-11 (escalabilidad) y el destino de despliegue (§5, Entorno). Propuestas abiertas para el equipo: sacar `Evidencia.titulo` del grafo y agregar `proximo_intento` a `evento_sincronizacion` (PR #34).
+**Pendientes que afectan a la arquitectura:** P-04 (ciclos entre pasos), P-10 (seguridad) y P-11 (escalabilidad). Propuestas abiertas para el equipo: sacar `Evidencia.titulo` del grafo y agregar `proximo_intento` a `evento_sincronizacion` (PR #34).
