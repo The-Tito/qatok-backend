@@ -211,6 +211,7 @@ La [evidencia de E8](docs/pruebas/README.md) registra los siete tipos de prueba 
 | [Cómo trabajamos](context/como-trabajar.md) | Del tablero al merge: el paso a paso del día a día |
 | [Convenciones](context/convenciones.md) | Nombres, identificadores, formatos, reglas de la API y de git |
 | [Arquitectura y selección tecnológica](docs/arquitectura.md) | Capas, comparación del stack, sincronización y seguridad |
+| [Despliegue de evaluación](docs/despliegue.md) | Servidor con Docker Compose, MongoDB Atlas, respaldos y desmantelamiento |
 | [Matriz de propiedad de datos](docs/modelos/matriz-propiedad.md) | Qué dato vive en qué base y cómo se sincroniza |
 | [Modelo conceptual (E2)](docs/modelos/conceptual.md) · [Diccionario de datos](docs/modelos/diccionario.md) | Entidades, cardinalidades, reglas y enlaces a los tres modelos lógicos |
 | [Análisis de alternativas](docs/modelos/analisis-matriz.md) | Por qué esta arquitectura y no otra |
@@ -246,7 +247,7 @@ La ejecución local con datos de prueba está documentada. La instalación cruza
 
 ## Bases administradas en la nube
 
-La API también se conecta a servicios administrados sin cambiar código, solo el `.env`. El despliegue de evaluación (DEC-30) usa MongoDB en Atlas y deja PostgreSQL y Neo4j junto a la API. PostgreSQL en Amazon RDS queda soportado con `POSTGRES_SSL`, pero el plan gratuito de la cuenta no lo permitió.
+La API también se conecta a servicios administrados sin cambiar código, solo el `.env`. El despliegue de evaluación (DEC-30) usa MongoDB en Atlas y deja PostgreSQL y Neo4j junto a la API. PostgreSQL en Amazon RDS queda soportado con `POSTGRES_SSL`, pero el plan gratuito de la cuenta no lo permitió. Los pasos para montar ese despliegue están en la [guía de despliegue](docs/despliegue.md).
 
 | Variable | Valor local (predeterminado) | Servicio administrado |
 |---|---|---|
