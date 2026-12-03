@@ -1,6 +1,6 @@
 {
   "name": "@qatok/backend",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "description": "API de QATO'K: controladores, servicios y un repositorio por base (paso 0.7)",
