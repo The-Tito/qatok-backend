@@ -245,7 +245,7 @@ La ejecución local con datos de prueba está documentada. La instalación cruza
 
 ## Bases administradas en la nube
 
-La API también se conecta a servicios administrados sin cambiar código, solo el `.env`. El despliegue híbrido usa PostgreSQL en Amazon RDS y MongoDB en Atlas, y deja Neo4j junto a la API porque es una proyección reconstruible.
+La API también se conecta a servicios administrados sin cambiar código, solo el `.env`. El despliegue de evaluación (DEC-30) usa MongoDB en Atlas y deja PostgreSQL y Neo4j junto a la API. PostgreSQL en Amazon RDS queda soportado con `POSTGRES_SSL`, pero el plan gratuito de la cuenta no lo permitió.
 
 | Variable | Valor local (predeterminado) | Servicio administrado |
 |---|---|---|
